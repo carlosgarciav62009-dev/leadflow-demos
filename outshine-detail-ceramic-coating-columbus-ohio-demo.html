@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outshine Detail & Ceramic Coating Columbus, Ohio | Premium Auto Detailing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0077B6;
+      --secondary: #023E8A;
+      --accent: #48CAE4;
+      --noir: #0A0A0A;
+      --noir-2: #111111;
+      --noir-3: #1A1A1A;
+      --chrome: #C0C0C0;
+      --chrome-light: #E8E8E8;
+      --electric: #00BFFF;
+      --electric-dim: rgba(0,191,255,0.15);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--noir);
+      color: var(--chrome-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* CARBON FIBER TEXTURE */
+    .carbon {
+      background-color: var(--noir);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 50%);
+      background-size: 4px 4px;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(10,10,10,0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(192,192,192,0.08);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom-color: rgba(0,191,255,0.2);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: var(--chrome-light);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--electric); }
+    .nav-phone {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: var(--electric);
+      text-decoration: none;
+      border: 1px solid rgba(0,191,255,0.3);
+      padding: 8px 20px;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .nav-phone:hover {
+      background: var(--electric);
+      color: var(--noir);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 60%, rgba(0,100,180,0.12) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 50%);
+      background-size: auto, 4px 4px, 4px 4px;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--electric);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 10vw, 120px);
+      letter-spacing: 6px;
+      line-height: 0.92;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 0%, #888888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero .tagline {
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 300;
+      color: rgba(200,200,200,0.8);
+      letter-spacing: 1px;
+      max-width: 560px;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--noir);
+      background: var(--electric);
+      padding: 18px 52px;
+      text-decoration: none;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards, ctaGlow 2.5s 1.6s infinite;
+      transition: transform 0.2s;
+    }
+    .hero-cta:hover { transform: translateY(-3px); }
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0,191,255,0.4), 0 0 60px rgba(0,191,255,0.1); }
+      50% { box-shadow: 0 0 40px rgba(0,191,255,0.7), 0 0 100px rgba(0,191,255,0.25); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,191,255,0.4), transparent);
+    }
+
+    /* ============================================================
+       TRUST BAR
+    ============================================================ */
+    .trust-bar {
+      background: var(--noir-2);
+      border-bottom: 1px solid rgba(192,192,192,0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .trust-item {
+      padding: 22px 36px;
+      text-align: center;
+      border-right: 1px solid rgba(192,192,192,0.08);
+      flex: 1;
+      min-width: 160px;
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item .t-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: var(--electric);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .trust-item .t-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(192,192,192,0.5);
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    .services-section {
+      padding: 90px 24px;
+      background: var(--noir);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 50%);
+      background-size: 4px 4px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--electric);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 0%, #999999 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--noir-2);
+      border-top: 3px solid transparent;
+      padding: 36px 28px;
+      position: relative;
+      cursor: default;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--electric);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 48px rgba(0,191,255,0.15);
+      background: var(--noir-3);
+      border-top-color: var(--electric);
+    }
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--chrome-light);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .service-card p {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(192,192,192,0.6);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about-section {
+      padding: 90px 24px;
+      background: var(--noir-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-section::before {
+      content: '\201C';
+      position: absolute;
+      top: -40px;
+      left: 40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 340px;
+      color: rgba(0,191,255,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .about-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .about-rating-block {
+      flex-shrink: 0;
+      text-align: center;
+      width: 200px;
+    }
+    .about-rating-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 96px;
+      letter-spacing: -2px;
+      line-height: 0.9;
+      background: linear-gradient(135deg, #E8E8E8 0%, #888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-stars {
+      color: var(--electric);
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin: 8px 0;
+    }
+    .about-reviews {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(192,192,192,0.4);
+    }
+    .about-divider {
+      width: 1px;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, rgba(0,191,255,0.3), transparent);
+      flex-shrink: 0;
+    }
+    .about-text-block { flex: 1; min-width: 260px; }
+    .about-text-block .section-title { text-align: left; margin-bottom: 20px; }
+    .about-text-block p {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(200,200,200,0.75);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0,191,255,0.25);
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--electric);
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    .contact-section {
+      padding: 100px 24px;
+      background: var(--noir);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 50%);
+      background-size: 4px 4px;
+      text-align: center;
+      border-top: 1px solid rgba(0,191,255,0.12);
+    }
+    .contact-section .section-title { margin-bottom: 8px; }
+    .contact-cta-phrase {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      letter-spacing: 4px;
+      color: #fff;
+      margin-bottom: 48px;
+      display: block;
+    }
+    .contact-phone-link {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 6vw, 72px);
+      letter-spacing: 4px;
+      color: var(--electric);
+      text-decoration: none;
+      line-height: 1;
+      margin-bottom: 40px;
+      transition: text-shadow 0.2s;
+    }
+    .contact-phone-link:hover {
+      text-shadow: 0 0 30px rgba(0,191,255,0.6);
+    }
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .contact-detail-item {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(192,192,192,0.55);
+      letter-spacing: 0.5px;
+    }
+    .contact-detail-item a {
+      color: rgba(192,192,192,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-detail-item a:hover { color: var(--electric); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(192,192,192,0.06);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .footer-biz {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: rgba(192,192,192,0.3);
+      margin-bottom: 8px;
+    }
+    .footer-meta {
+      font-size: 12px;
+      color: rgba(192,192,192,0.2);
+      line-height: 1.9;
+    }
+    .footer-meta a {
+      color: rgba(0,191,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-meta a:hover { color: var(--electric); }
+    .footer-disclaimer {
+      margin-top: 12px;
+      font-size: 10px;
+      color: rgba(192,192,192,0.15);
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================================
+       FLOATING CTA
+    ============================================================ */
+    .float-cta {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--electric);
+      color: var(--noir);
+      padding: 14px 28px;
+      border-radius: 2px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      font-weight: 400;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(0,191,255,0.4);
+      z-index: 999;
+      display: none;
+      animation: ctaGlow 2.5s infinite;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-logo { font-size: 20px; }
+      .nav-phone { font-size: 13px; padding: 6px 14px; }
+      .hero { min-height: 85vh; }
+      .trust-item { padding: 16px 20px; min-width: 130px; }
+      .about-inner { gap: 32px; }
+      .about-divider { display: none; }
+      .about-rating-block { width: 100%; }
+      .float-cta { display: block; }
+      .contact-details { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 12px 16px; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a class="nav-logo" href="#">Outshine Detail & Ceramic Coating Columbus, Ohio</a>
+    <a class="nav-phone" href="tel:+16146651988">+16146651988</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero carbon">
+    <span class="hero-eyebrow">Premium Auto Detailing</span>
+    <h1>Outshine Detail & Ceramic Coating Columbus, Ohio</h1>
+    <p class="tagline">Columbus's Premier Auto Detailing Professionals</p>
+    <a href="tel:+16146651988" class="hero-cta">CALL NOW &mdash; +16146651988</a>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <span class="t-value">&#9733; 4.9</span>
+      <span class="t-label">Google Rating</span>
+    </div>
+    <div class="trust-item">
+      <span class="t-value">166+</span>
+      <span class="t-label">Verified Reviews</span>
+    </div>
+    <div class="trust-item">
+      <span class="t-value">&#10003; LIC</span>
+      <span class="t-label">Licensed &amp; Insured</span>
+    </div>
+    <div class="trust-item">
+      <span class="t-value" style="font-size:16px;letter-spacing:1px;">Columbus, OH</span>
+      <span class="t-label">Service Area</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="section-header">
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+      <h3>Interior Cleaning</h3>
+      <p>Complete vacuuming, wipe-down, and surface detailing for a spotless cabin.</p>
+    </div>
+      <div class="service-card">
+      <h3>Exterior Wash</h3>
+      <p>Full hand wash, clay bar treatment, and protective wax finish.</p>
+    </div>
+      <div class="service-card">
+      <h3>Ceramic Coating</h3>
+      <p>Professional-grade nano-ceramic coating for lasting gloss and protection.</p>
+    </div>
+      <div class="service-card">
+      <h3>Paint Protection</h3>
+      <p>Clear film to guard against rock chips, scratches, and UV damage.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-inner">
+      <div class="about-rating-block">
+        <div class="about-rating-num">4.9</div>
+        <div class="about-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+        <div class="about-reviews">166 Reviews</div>
+      </div>
+      <div class="about-divider"></div>
+      <div class="about-text-block">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-title" style="font-size:clamp(28px,3.5vw,42px);">About Us</h2>
+        <p>Outshine Detail & Ceramic Coating Columbus, Ohio is proud to be one of Columbus's most trusted auto detailing services. We use professional-grade products and techniques to make every vehicle look its absolute best. With a 4.9-star rating from 166+ satisfied customers, our reputation speaks for itself. Whether it's a quick wash or a full ceramic coating, we treat every vehicle like our own.</p>
+        <span class="about-badge">&#10003;&nbsp; Licensed &amp; Insured &nbsp;&bull;&nbsp; Columbus, OH</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <span class="section-eyebrow">Get In Touch</span>
+    <span class="contact-cta-phrase">Ready to Shine?</span>
+    <div>
+      <a href="tel:+16146651988" class="contact-phone-link">+16146651988</a>
+    </div>
+    <div class="contact-details">
+      <span class="contact-detail-item"><a href="mailto:"></a></span>
+      <span class="contact-detail-item">4929 McPartlan Ct, Columbus, OH 43221, Columbus, OH</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-biz">Outshine Detail & Ceramic Coating Columbus, Ohio</div>
+    <div class="footer-meta">
+      Built by <strong style="color:rgba(192,192,192,0.35);">Carlos</strong> &mdash; Web Developer for Home Service Businesses<br>
+      <a href="mailto:carlosgarciav62009@gmail.com">carlosgarciav62009@gmail.com</a>
+    </div>
+    <div class="footer-disclaimer">
+      This is a preview demo designed for Outshine Detail & Ceramic Coating Columbus, Ohio &mdash; not a live website. All testimonials and content shown are illustrative examples.
+    </div>
+  </footer>
+
+  <!-- FLOATING CTA (mobile only) -->
+  <a href="tel:+16146651988" class="float-cta">&#128222; Call Now</a>
+
+  <script>
+    // Nav blur on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Reveal cards on scroll
+    const cards = document.querySelectorAll('.service-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transition = `transform 0.25s ease, box-shadow 0.25s ease, opacity 0.5s ${i * 0.07}s ease`;
+          entry.target.style.opacity = '1';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(c => { c.style.opacity = '0'; io.observe(c); });
+  </script>
+</body>
+</html>
